@@ -20,6 +20,7 @@ pipeline {
             steps {
                 echo 'Running Laravel checks...'
                 sh 'cp .env.example .env'
+                sh 'touch database/database.sqlite'
                 sh 'php artisan key:generate'
                 sh 'php artisan config:cache'
             }
@@ -28,6 +29,7 @@ pipeline {
         stage('Run Tests') {
             steps {
                 echo 'Running tests...'
+                sh 'php artisan migrate --force'
                 sh 'php artisan test'
             }
         }
